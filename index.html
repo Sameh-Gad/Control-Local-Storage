@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Storage Control</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="theme-toggle">
+      <span class="mode-label">🌞</span>
+      <label class="switch">
+        <input type="checkbox" id="theme-toggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="container">
+      <h1>Local Storage Manager</h1>
+      <input
+        id="the-input"
+        type="text"
+        placeholder="Enter a key name (e.g. username)" />
+      <div class="buttons">
+        <button class="check-item">Check Item</button>
+        <button class="add-item">Add Item</button>
+        <button class="delete-item">Delete Item</button>
+        <button class="show-items">Show All</button>
+      </div>
+      <div class="results">
+        <p class="placeholder">Results will appear here</p>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
