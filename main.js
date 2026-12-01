@@ -46,6 +46,12 @@ function handleAction(action) {
 }
 
 // Functions
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
 function showMessage(msg, isError = true) {
   results.innerHTML = `<p style="color:${isError ? "var(--error)" : "var(--primary)"}"> ${msg} </p>`;
 }
@@ -54,9 +60,9 @@ function checkItem(value) {
   input.value = "";
   if (!value) return showMessage("Please enter a key name!");
   if (localStorage.getItem(value)) {
-    showMessage(`✅ Found Local Storage item: <span>${value}</span>`, false);
+    showMessage(`✅ Found Local Storage item: <span>${escapeHtml(value)}</span>`, false);
   } else {
-    showMessage(`❌ No Local Storage item with name <span>${value}</span>`);
+    showMessage(`❌ No Local Storage item with name <span>${escapeHtml(value)}</span>`);
   }
 
 }
@@ -64,7 +70,7 @@ function checkItem(value) {
 function addItem(value) {
   if (!value) return showMessage("Please enter a key to add!");
   localStorage.setItem(value, "StoredValue");
-  showMessage(`✅ Added Local Storage item: <span>${value}</span>`, false);
+  showMessage(`✅ Added Local Storage item: <span>${escapeHtml(value)}</span>`, false);
   input.value = "";
 }
 
@@ -72,10 +78,10 @@ function deleteItem(value) {
   if (!value) return showMessage("Please enter a key to delete!");
   if (localStorage.getItem(value)) {
     localStorage.removeItem(value);
-    showMessage(`🗑️ Deleted Local Storage item: <span>${value}</span>`, false);
+    showMessage(`🗑️ Deleted Local Storage item: <span>${escapeHtml(value)}</span>`, false);
     input.value = "";
   } else {
-    showMessage(`❌ No item found with name <span>${value}</span>`);
+    showMessage(`❌ No item found with name <span>${escapeHtml(value)}</span>`);
   }
 }
 
@@ -85,6 +91,6 @@ function showItems() {
 
   results.innerHTML = "<h3>Stored Keys:</h3>";
    Object.keys(localStorage).forEach((key) => {
-    results.innerHTML += `<span class="keys">${key}</span>`;
+    results.innerHTML += `<span class="keys">${escapeHtml(key)}</span>`;
   });
 }
