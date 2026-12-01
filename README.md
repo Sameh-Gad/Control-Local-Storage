@@ -2,6 +2,8 @@
 
 A small tool to check, add, delete and list localStorage keys from the page, with a saved light and dark theme.
 
+A JavaScript practice project for storing, retrieving, and managing browser data using the Local Storage API.
+
 ## Features
 
 - Check, add or delete a key by name
